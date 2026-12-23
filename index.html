@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ceia de Natal</title>
+<meta name="claude:search" content="Planejador de ceia de Natal em português com duas partes: Compras e Preparo. Em Compras, uma lista de mercado por receita com campos de quantidade e preço, linhas livres para bebidas e outros itens e total que soma sozinho. Em Preparo, ingredientes, passo a passo e dicas de pavetone, lombo com abacaxi, frango assado, farofa e salpicão. Visual de cartaz de oferta de supermercado, amarelo e vermelho. Também: lista de compras, calculadora de mercado, livro de receitas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1c0a0b);--ink:light-dark(#2a0c0e,#fbeee6);--soft:light-dark(#6d4a4b,#cfb0a8);
+--line:light-dark(#ecdcd6,#43211f);--tint:light-dark(#fff6cf,#2c1413);
+--field:light-dark(#fff,#130607);--edge:light-dark(#a98a86,#7d5650);
+--red:light-dark(#c4001d,#ff6a5e);--sun:#ffd21a;--sunink:#2a0c0e;--deep:#a80019;--ok:light-dark(#2f7a2b,#8fd07c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--red);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+
+header{background:var(--sun);color:var(--sunink);overflow:hidden;position:relative}
+header .wrap{position:relative;padding-block:clamp(26px,5vw,58px)}
+header h1{font-size:clamp(38px,8vw,68px);color:var(--deep);max-width:7em}
+header h1,header p{position:relative;z-index:1}
+header p{margin-top:10px;max-width:min(25em,54%);font-weight:600;line-height:1.4}
+#dish{position:absolute;right:clamp(-90px,-2vw,0px);top:50%;width:clamp(230px,43vw,430px);transform:translateY(-46%)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:14px;align-items:center;height:60px}
+.tabs{display:flex;flex:none;background:#7c0012;border-radius:10px;padding:3px}
+.tabs a{color:#fff;text-decoration:none;font-weight:800;padding:0 13px;height:42px;display:grid;place-items:center;border-radius:8px}
+.tabs a[aria-current]{background:var(--sun);color:var(--sunink)}
+.scroll{overflow-x:auto;display:flex;gap:2px;scrollbar-width:none}
+.scroll a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:0 11px;height:44px;display:grid;place-items:center;border-radius:8px}
+.scroll a:hover{background:#7c0012}
+nav :focus-visible{outline-color:#fff;outline-offset:-3px}
+
+main{padding-bottom:120px}
+.how{background:var(--tint);padding-block:22px}
+.how .wrap{display:grid;gap:18px 40px}
+.how h2{font-size:22px;margin-bottom:6px}
+.once{display:flex;flex-wrap:wrap;gap:4px 20px}
+.once b{color:var(--red);font-weight:800}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--edge);background:none;font-weight:600}
+.btn:hover{border-color:var(--red)}
+.btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+
+.sec{margin-top:38px}
+.sec>div:first-child{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;border-bottom:3px solid var(--red);padding-bottom:8px}
+.sec h2{font-size:clamp(25px,4vw,32px);margin-right:auto}
+.sec output{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tick{width:44px;height:44px;display:grid;place-items:center;margin-left:-8px;cursor:pointer}
+.tick input{appearance:none;margin:0;width:26px;height:26px;border:2px solid var(--edge);border-radius:7px;display:grid;place-items:center;cursor:pointer;background:var(--field)}
+.tick input:checked{background:var(--ok);border-color:var(--ok)}
+.tick input:checked::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.name b{display:block;line-height:1.3;font-weight:600}
+.name small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
+.have{min-height:44px;padding:0 10px;border:0;background:none;color:var(--soft);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.have:hover{color:var(--red)}
+.nums{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(76px,auto);gap:8px;align-items:center}
+.box{display:flex;align-items:center;gap:5px;height:46px;border:1.5px solid var(--edge);border-radius:10px;padding:0 10px;background:var(--field);color:var(--soft);font-size:14px}
+.box:focus-within{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.box input,.free{width:100%;border:0;background:none;outline:0;font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;padding:0;height:100%}
+.box input{text-align:right}
+.box input::placeholder,.free::placeholder{color:var(--soft);opacity:.65;font-weight:400}
+.nums output{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums output.zero{color:var(--soft);font-weight:400}
+.namebox{height:46px;border:1.5px solid var(--edge);border-radius:10px;padding:0 12px;background:var(--field)}
+.namebox:focus-within{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.row.done .name b{text-decoration:line-through;text-decoration-color:var(--soft);text-decoration-thickness:1px}
+.row.has .nums{display:none}.row.has .name{opacity:.6}
+.row.has .have{color:var(--ok);opacity:1}
+.left .row.done:not(:focus-within),.left .row.has:not(:focus-within){display:none}
+.add{margin-top:12px}
+#saved{margin-top:30px;color:var(--soft);font-size:14px}
+@media(min-width:680px){
+.row{grid-template-columns:44px minmax(0,1fr) 84px 366px}
+.nums{grid-column:auto;grid-template-columns:128px 128px minmax(0,1fr)}
+.how .wrap{grid-template-columns:1fr 1fr}}
+
+#bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--sun);color:var(--sunink);padding-bottom:env(safe-area-inset-bottom,0)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+#bar strong{font:400 clamp(30px,7vw,42px)/1 "Lilita One",Figtree,sans-serif;color:var(--deep);white-space:nowrap}
+#bar span{font-weight:600;font-size:14px;line-height:1.3}
+#prog{height:5px;background:#e0ae00}#prog i{display:block;height:100%;width:0;background:var(--deep)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:7;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 8px 6px 18px;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px)}
+#toast button{background:none;border:0;font-weight:800;min-height:44px;padding:0 12px;text-decoration:underline}
+
+.plan{background:var(--tint);padding-block:26px 30px}
+.plan h2{font-size:clamp(25px,4vw,32px)}
+.plan ol{margin-top:16px;display:grid;gap:14px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.plan li{border-top:3px solid var(--red);padding-top:8px}
+.plan li b{font-weight:800;display:block}
+article{padding-top:48px}
+article>h2{font-size:clamp(32px,6vw,48px);color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;font-weight:600}
+.warn{margin-top:16px;background:var(--tint);border-radius:12px;padding:14px 18px;max-width:none}
+.cols{display:grid;gap:26px 44px;margin-top:22px}
+.cols h3,.tips h3{font-size:21px;margin-bottom:8px}
+.ing h4{margin:14px 0 2px;font-size:16px;font-weight:800}
+.ing li{padding:6px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;align-items:start;padding:4px 0}
+.steps label.t{padding-top:9px;padding-bottom:8px;cursor:pointer;max-width:66ch}
+.steps b{font-weight:800}
+.steps li.done .t{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+.tips{margin-top:24px;border-top:3px solid var(--sun);padding-top:16px}
+.tips ul{display:grid;gap:12px 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.tips b{font-weight:800}
+@media(min-width:680px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
+@media(max-width:480px){.tabs a{padding:0 10px}nav .wrap{gap:6px}header p{font-size:15px}header h1{max-width:4.2em}#dish{right:-104px;width:260px}.box .q{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg id="dish" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+<h1>Ceia de Natal</h1>
+<p>Cinco receitas, a lista do mercado e o total somando na hora.</p>
+</div></header>
+
+<nav aria-label="Partes da página"><div class="wrap">
+<div class="tabs"><a href="#compras" id="tab-c">Compras</a><a href="#preparo" id="tab-p">Preparo</a></div>
+<div class="scroll" id="chips"></div>
+</div></nav>
+
+<main>
+<section id="view-c">
+<div class="how"><div class="wrap">
+<div><h2>Como preencher</h2><p>Digite quantidade e preço por unidade ou por quilo. Sem quantidade, vale 1: use assim quando a etiqueta já traz o preço final. Ao pôr o preço, o item é marcado como pego.</p></div>
+<div><h2>Compre de uma vez só</h2><ul class="once" id="once"></ul><p style="margin-top:8px">Total somado das receitas. Lance o preço em uma delas e toque em “Já tenho” nas outras.</p></div>
+</div></div>
+<div class="wrap">
+<div class="tools"><button class="btn" id="left" aria-pressed="false">Só o que falta</button><button class="btn" id="copy">Copiar lista</button><button class="btn" id="clear">Limpar tudo</button></div>
+<div id="lists"></div>
+<p id="saved" role="status">O que você preenche fica salvo neste aparelho.</p>
+</div>
+</section>
+<section id="view-p" hidden>
+<div class="plan"><div class="wrap"><h2>Com um forno só, nesta ordem</h2><ol id="plan"></ol></div></div>
+<div class="wrap" id="recipes"></div>
+</section>
+</main>
+
+<div id="bar"><div id="prog"><i></i></div><div class="wrap"><span id="count"></span><strong id="total" aria-live="polite">R$ 0,00</strong></div></div>
+<div id="toast" role="status" hidden><span></span><button id="undo">Desfazer</button></div>
+
+<script>
+{
+// ---------- Dados ----------
+// item: [id, nome, quanto a receita pede, unidade da quantidade]
+const R=[
+{id:'pavetone',nome:'Pavetone',meta:['Sobremesa','40 min + 4 h de geladeira','cerca de 10 porções'],
+ links:[['Vídeo de @danielcarvalho.21','https://www.instagram.com/reel/DgOBpy-sjDW/']],
+ itens:[
+ ['panetone','Panetone','1 de 400 a 500 g; de gotas de chocolate, se quiser sem uva-passa','un'],
+ ['leite','Leite integral','500 ml','un'],
+ ['amido','Amido de milho','2 colheres de sopa','un'],
+ ['creme','Creme de leite','2 caixinhas de 200 g: creme e cobertura','un'],
+ ['condensado','Leite condensado','1 caixinha','un'],
+ ['branco','Chocolate branco','100 g','un'],
+ ['choco','Chocolate para a cobertura','200 g, meio amargo ou ao leite','un'],
+ ['baunilha','Essência de baunilha','a gosto','un']],
+ ing:[['Creme',['1 panetone','500 ml de leite','2 colheres (sopa) de amido de milho','1 caixinha de creme de leite','1 caixinha de leite condensado','100 g de chocolate branco','Essência de baunilha a gosto']],
+      ['Cobertura',['200 g de chocolate','200 g de creme de leite']]],
+ passos:['<b>Dissolva o amido no leite frio</b>, ainda fora do fogo, até não sobrar grumo.',
+ 'Junte o creme de leite, o leite condensado, o chocolate branco picado e a baunilha. Leve ao <b>fogo baixo, mexendo sem parar</b>, até virar um creme bem consistente.',
+ 'Corte o panetone em fatias de cerca de 1,5 cm.',
+ 'Numa travessa, <b>intercale creme e panetone</b>, começando e terminando com creme.',
+ 'Derreta o chocolate com o creme de leite no micro-ondas, <b>de 30 em 30 segundos</b>, mexendo a cada parada, até a ganache ficar lisa.',
+ 'Espalhe a ganache por cima e leve à geladeira até firmar: no mínimo 4 horas, melhor de um dia para o outro.'],
+ dicas:['<b>Ponto do creme:</b> depois que começar a borbulhar, cozinhe mais 1 a 2 minutos. É isso que tira o gosto de amido e faz a camada firmar.',
+ '<b>Cobertura:</b> o creme já é bem doce. Chocolate meio amargo equilibra melhor que o ao leite.',
+ '<b>Casca do panetone:</b> pode ir junto, ela amolece no creme. Só tire se estiver muito escura ou ressecada.',
+ '<b>Ganache talhou?</b> Esquentou demais. Misture 1 colher de leite morno de cada vez até voltar a ficar lisa.']},
+
+{id:'lombo',nome:'Lombo com abacaxi',meta:['Prato principal','2 h de marinada + 1 h de forno','5 a 6 porções'],
+ links:[['Vídeo de @patriciocarvalho21','https://www.instagram.com/reel/DhRLKV4R0Zs/']],
+ itens:[
+ ['lombo','Lombo suíno','1 kg, peça inteira para fatiar','kg'],
+ ['abacaxi','Abacaxi','1','un'],
+ ['bacon','Bacon fatiado','cerca de 250 g (o vídeo não dá a medida)','un'],
+ ['limao','Limão','1','un'],
+ ['alho','Alho','4 dentes','un'],
+ ['cebola','Cebola','meia','kg'],
+ ['cheiro','Cheiro-verde','a gosto','un'],
+ ['lemon','Lemon pepper','1 colher','un'],
+ ['cachaca','Cachaça','1 dose, cerca de 50 ml','un'],
+ ['azeite','Azeite','para regar','un'],
+ ['manteiga','Manteiga','1 colher de sopa','un'],
+ ['trigo','Farinha de trigo','1 colher de sopa','un'],
+ ['sal','Sal','1 colher','un']],
+ ing:[['Assado',['1 kg de lombo suíno','1 abacaxi','Bacon fatiado','Azeite a gosto']],
+      ['Marinada',['Suco de 1 limão','1 colher de sal','4 dentes de alho','½ cebola','1 colher de lemon pepper','Cheiro-verde a gosto','1 dose de cachaça']],
+      ['Molho velouté',['1 colher (sopa) de manteiga','1 colher (sopa) de farinha de trigo','Caldo que soltar do assado']]],
+ passos:['Corte o lombo em <b>bifes de um dedo</b> de espessura.',
+ 'Bata no liquidificador todos os ingredientes da marinada. Cubra a carne e deixe na <b>geladeira por pelo menos 2 horas</b>.',
+ 'Preaqueça o forno a <b>200 °C</b>. Descasque o abacaxi e corte em fatias da altura do lombo.',
+ 'Na travessa, <b>intercale lombo, abacaxi e bacon</b>, em pé e bem encostados. Regue com azeite.',
+ 'Asse por <b>cerca de 1 hora</b>, até dourar.',
+ 'Escorra o caldo da travessa. Numa panela em fogo baixo, misture a manteiga com a farinha até <b>cheirar a biscoito</b>, junte o caldo aos poucos e mexa até ficar cremoso.',
+ 'Regue o lombo com o molho e sirva.'],
+ dicas:['<b>Lombo resseca fácil:</b> comece a conferir com 45 minutos. Está pronto a 63 °C no centro, com 3 minutos de descanso. Se o bacon dourar antes, cubra com papel-alumínio.',
+ '<b>Abacaxi só na montagem:</b> cru, ele amacia demais a carne. Não deixe na marinada.',
+ '<b>Prove o caldo antes de salgar o molho:</b> bacon e marinada já trazem sal. Se passar do ponto, dilua com água ou leite.',
+ '<b>Sem cachaça:</b> vinho branco ou suco de laranja entram na mesma medida.']},
+
+{id:'frango',nome:'Frango assado',meta:['Prato principal','12 h de marinada + 2h20 de forno','6 a 8 porções'],
+ links:[['Parte 1: marinada','https://www.instagram.com/reel/DhOhfcCyUTa/'],['Parte 2: forno','https://www.instagram.com/reel/DhRGYTMyKJB/']],
+ aviso:'<b>Medidas estimadas.</b> Os vídeos de @piuecabelo não trazem a receita escrita, e não consegui ouvir o áudio. Os ingredientes e a ordem vieram das imagens; quantidades, tempos e temperaturas são sugestões para um frango de 2,5 kg. Vale rever a parte 1 com som para confirmar o sal, os líquidos e os temperos secos.',
+ itens:[
+ ['frango','Frango inteiro','1 de cerca de 2,5 kg, resfriado','kg'],
+ ['batata','Batata bolinha','1 kg','kg'],
+ ['cebola','Cebola','1 grande','kg'],
+ ['alho','Alho','8 a 10 dentes','un'],
+ ['cheiro','Cebolinha e coentro','1 maço; salsinha no lugar do coentro, se preferir','un'],
+ ['alecrim','Alecrim fresco','2 a 3 ramos','un'],
+ ['shoyu','Molho shoyu','50 ml','un'],
+ ['ingles','Molho inglês','2 colheres de sopa; no vídeo é um líquido escuro, pode ser vinho tinto','un'],
+ ['azeite','Azeite ou óleo','3 colheres de sopa','un'],
+ ['mostarda','Mostarda amarela','2 colheres de sopa','un'],
+ ['paprica','Páprica','1 colher de sopa','un'],
+ ['calabresa','Pimenta calabresa em flocos','1 colher de chá','un'],
+ ['oregano','Orégano','1 colher de chá','un'],
+ ['alhopo','Alho ou cebola em pó','1 colher de chá','un'],
+ ['sal','Sal','cerca de 45 g','un'],
+ ['manteiga','Manteiga','100 g, em tablete','un'],
+ ['laranja','Laranja','1','un'],
+ ['mel','Mel','3 colheres de sopa','un'],
+ ['sacos','Sacos plásticos para alimento','2 grandes','un'],
+ ['barbante','Barbante culinário','1 rolo','un'],
+ ['aluminio','Papel-alumínio','1 rolo','un'],
+ ['assadeira','Assadeira funda','se não tiver em casa','un']],
+ ing:[['Frango',['1 frango inteiro de cerca de 2,5 kg','1 kg de batata bolinha com casca, bem lavada','100 g de manteiga: metade fria, metade derretida']],
+      ['Marinada',['8 a 10 dentes de alho e 1 cebola grande','1 maço de cebolinha e coentro','Folhas de 2 a 3 ramos de alecrim','50 ml de shoyu','2 colheres (sopa) de molho inglês','3 colheres (sopa) de azeite ou óleo','2 colheres (sopa) de mostarda amarela','Páprica, calabresa, orégano e alho em pó','18 g de sal por quilo de frango','300 a 400 ml de água']],
+      ['Glacê',['3 colheres (sopa) de mel','Suco de ½ laranja']]],
+ passos:['<b>Toste os temperos secos</b> numa frigideira por menos de 1 minuto, só até perfumar.',
+ 'Bata no liquidificador alho, cebola, ervas, líquidos, mostarda, temperos tostados, sal e água.',
+ 'Ponha o frango num saco plástico, despeje a maior parte da marinada, inclusive na cavidade, tire o ar e feche. Ponha as <b>batatas em outro saco</b> com o restante.',
+ 'Coloque os sacos numa bacia, para o caso de vazarem, e deixe na <b>geladeira por 12 horas</b>. Vire na metade do tempo.',
+ 'Solte a pele do peito com os dedos e <b>enfie lâminas de manteiga entre a pele e a carne</b>.',
+ 'Amarre as coxas e prenda as asas junto ao corpo com barbante.',
+ 'Ponha a marinada do frango na assadeira e o frango por cima, com o peito para cima. Unte com manteiga a parte do papel-alumínio que encosta na pele e <b>cubra bem fechado</b>.',
+ 'Asse a <b>200 °C por 1 hora</b>. Abra, distribua as batatas em volta, cubra de novo e asse por mais <b>40 minutos</b>.',
+ 'Misture mel e suco de laranja. Tire o papel, <b>pincele o frango</b> e volte ao forno descoberto por 30 a 40 minutos, até dourar.',
+ 'Pincele com o resto da manteiga derretida e <b>espere 15 a 20 minutos</b> antes de cortar.'],
+ dicas:['<b>Ponto seguro:</b> 74 °C na parte mais grossa da coxa e do peito, sem encostar no osso. Sem termômetro, fure a coxa: o líquido deve sair claro.',
+ '<b>Compre resfriado:</b> congelado, um frango desse tamanho leva mais de um dia para descongelar na geladeira. Na pressa, use água fria com a ave bem embalada, trocando a água a cada 30 minutos: cerca de 1 hora por quilo. Asse no mesmo dia.',
+ '<b>Frango já temperado:</b> corte o sal da marinada e reduza o shoyu à metade.',
+ '<b>Não lave o frango cru</b>, porque espalha bactérias pela pia. A marinada crua só volta a ser usada na assadeira, onde cozinha junto.',
+ '<b>Mel queima rápido:</b> por isso entra só no fim. Se escurecer num ponto, cubra aquele pedaço com papel-alumínio.',
+ '<b>O caldo da assadeira é molho pronto:</b> coe, tire a gordura de cima e sirva à parte.']},
+
+{id:'farofa',nome:'Farofa de abacaxi e bacon',meta:['Acompanhamento','40 min','8 a 10 porções','sem uva-passa'],
+ links:[['Vídeo de @raphaelcamposo','https://www.instagram.com/reel/DhOm3Nhhdym/']],
+ itens:[
+ ['bacon','Bacon em cubinhos','500 g','kg'],
+ ['abacaxi','Abacaxi','2: um em cubos, um em fatias','un'],
+ ['mandioca','Farinha de mandioca','3 xícaras, 1 pacote de 500 g','un'],
+ ['cebola','Cebola','1 média','kg'],
+ ['alho','Alho','5 dentes','un'],
+ ['manteiga','Manteiga','2 colheres','un'],
+ ['salsinha','Salsinha','1 maço pequeno','un'],
+ ['pimenta','Pimenta-do-reino','a gosto','un']],
+ ing:[['',['500 g de bacon em cubinhos','1 cebola média picada','5 dentes de alho picados','2 colheres de manteiga','3 xícaras de farinha de mandioca','1 abacaxi em cubinhos','1 abacaxi em fatias, para decorar','Sal, pimenta-do-reino e salsinha']]],
+ passos:['Doure o <b>bacon em fogo médio</b>, começando com a frigideira fria, até soltar a gordura.',
+ 'Junte a cebola e, quando murchar, o alho. Refogue por 1 minuto, retire tudo e <b>deixe a gordura na frigideira</b>.',
+ 'Nessa gordura, doure os <b>cubinhos de abacaxi</b> até a água secar e as bordas caramelizarem.',
+ 'Volte o bacon para a frigideira, misture e acrescente a salsinha.',
+ 'Em outra frigideira, derreta a manteiga e <b>toste a farinha</b> por 3 a 5 minutos, mexendo sempre.',
+ 'Junte a farinha ao abacaxi com bacon. Misture, prove e só então <b>acerte o sal</b> e a pimenta.',
+ 'Grelhe as fatias de abacaxi com um pouco de manteiga até marcar dos dois lados.',
+ 'Forre a borda da travessa com as fatias, ponha a farofa no centro e finalize com salsinha.'],
+ dicas:['<b>Abacaxi bem seco na frigideira:</b> é o que separa farofa soltinha de farofa empapada. Escorra o suco antes e não encha demais a panela.',
+ '<b>No lugar da uva-passa:</b> o abacaxi já dá o doce. Para textura, junte um punhado de castanha de caju picada.',
+ '<b>Faça por último:</b> ela perde a crocância parada. Para adiantar, deixe a farinha tostada e o refogado separados e una na hora.',
+ '<b>Sal no fim:</b> 500 g de bacon costumam salgar quase tudo sozinhos.']},
+
+{id:'salpicao',nome:'Salpicão de frango',meta:['Acompanhamento frio','1 h + 2 h de geladeira','cerca de 12 porções'],
+ links:[['Base: TudoGostoso','https://www.tudogostoso.com.br/receita/173300-salpicao-tradicional.html'],['Apoio: Receiteria','https://www.receiteria.com.br/receita/salpicao-de-frango-natalino/']],
+ itens:[
+ ['peito','Peito de frango','600 a 800 g','kg'],
+ ['presunto','Presunto','200 g em pedaço','kg'],
+ ['cenoura','Cenoura','2','kg'],
+ ['milho','Milho verde','1 lata, cerca de 200 g','un'],
+ ['azeitona','Azeitona sem caroço','100 g','un'],
+ ['cebola','Cebola','1 média','kg'],
+ ['pimentao','Pimentão verde','1 pequeno','kg'],
+ ['maca','Maçã verde','1','kg'],
+ ['limao','Limão','1, para a maçã não escurecer','un'],
+ ['cheiro','Salsa e cebolinha','1 maço','un'],
+ ['maionese','Maionese','1 pote pequeno','un'],
+ ['creme','Creme de leite','1 caixinha','un'],
+ ['palha','Batata palha','80 a 100 g','un']],
+ ing:[['',['1 peito de frango de 600 a 800 g','200 g de presunto em cubinhos ou ralado','2 cenouras raladas','200 g de milho verde escorrido','100 g de azeitona picada','1 cebola média e 1 pimentão verde pequeno, picados','1 maçã verde em cubinhos, com suco de limão','Salsa e cebolinha picadas','4 colheres (sopa) de maionese','3 colheres (sopa) de creme de leite','80 a 100 g de batata palha','Sal a gosto']]],
+ passos:['<b>Cozinhe o peito de frango</b> em água com sal, cerca de 20 minutos na pressão. Desfie e deixe <b>esfriar por completo</b>.',
+ 'Rale a cenoura e escalde rapidamente em água com sal, se preferir macia. Escorra muito bem.',
+ 'Pique cebola, pimentão, azeitona, presunto e ervas. Corte a maçã por último e regue com limão.',
+ 'Misture a maionese com o creme de leite numa tigela à parte.',
+ 'Numa tigela grande, junte frango, presunto, legumes, maçã e ervas. <b>Acrescente o creme aos poucos</b> até ligar, prove e acerte o sal.',
+ 'Cubra e deixe na geladeira por pelo menos 2 horas.',
+ '<b>Ponha a batata palha só na hora de servir</b>: parte misturada, parte por cima.'],
+ dicas:['<b>Tudo escorrido:</b> milho, azeitona e cenoura molhados soltam água e desmancham o creme.',
+ '<b>Mais cremoso:</b> a medida do creme é contida. Vá somando maionese e creme de leite, meio a meio, até o ponto de que você gosta.',
+ '<b>Uva-passa:</b> a receita original leva 100 g. Tirei para combinar com a farofa; se alguém quiser, sirva à parte.',
+ '<b>Calor de dezembro:</b> por causa da maionese, não deixe mais de 2 horas fora da geladeira, ou 1 hora se passar dos 32 °C. Uma tigela com gelo por baixo ajuda.',
+ '<b>Cebola suave:</b> 10 minutos em água gelada tiram o ardor.']}
+];
+const X=[{id:'bebidas',nome:'Bebidas',ph:'Bebida'},{id:'outros',nome:'Outros itens',ph:'Item'}];
+const ONCE=[['Abacaxi','3'],['Alho','2 cabeças'],['Cebola','4'],['Creme de leite','3 caixinhas'],['Manteiga','1 tablete de 200 g'],['Cheiro-verde','3 a 4 maços'],['Limão','2'],['Sal e azeite','1 de cada']];
+const PLAN=[['Na véspera','Marine o frango e as batatas. Monte o pavetone. Cozinhe, desfie e gele o frango do salpicão.'],
+['4 h antes de servir','Ligue o forno a 200 °C, ponha manteiga sob a pele e amarre o frango. Ponha o lombo na marinada, se ainda não pôs.'],
+['3h45 antes','Frango no forno, coberto. Batatas depois de 1 hora; glacê depois de 1h40.'],
+['2 h antes','Monte o salpicão, sem a batata palha, e volte com ele à geladeira.'],
+['1h20 antes','Sai o frango, que descansa coberto. Entra o lombo.'],
+['45 min antes','Faça a farofa e grelhe o abacaxi.'],
+['Na hora','Sai o lombo: prepare o molho e devolva o frango ao forno por 10 minutos. Batata palha no salpicão.']];
+
+// ---------- Estado ----------
+// S[id] = {q,p,n,c,h,s,d,t}: quantidade, preço, nome, pego, já tenho, seção, apagado, hora da mudança
+const KEY='ceia-v1',$=i=>document.getElementById(i),BL=4;
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const num=(v,price)=>{v=String(v??'').trim();if(!v)return null;
+  if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');
+  else if(price&&/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');
+  const n=parseFloat(v);return isFinite(n)&&n>=0?n:null};
+const fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const line=o=>{if(!o||o.h||o.d)return 0;const p=num(o.p,1);if(p==null)return 0;return Math.round((num(o.q)??1)*p*100)/100};
+const set=(id,ch)=>{S[id]={...S[id],...ch,t:Date.now()};store();queue(id)};
+
+const fixed=[];R.forEach(r=>r.itens.forEach(i=>fixed.push({id:r.id+'-'+i[0],s:r.id,nome:i[1]})));
+const secs=[...R,...X];
+const extras=s=>{const a=[];if(X.some(x=>x.id===s))for(let i=1;i<=BL;i++)a.push(s+'-l'+i);
+  Object.keys(S).filter(k=>k.startsWith('x-')&&S[k].s===s).sort().forEach(k=>a.push(k));
+  return a.filter(k=>!S[k]?.d)};
+
+// ---------- Compras ----------
+const nums=(id,u)=>`<div class="nums"><label class="box"><span class="q">Qtd</span><input id="q-${id}" data-f="q" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="1" aria-label="Quantidade"><span>${u}</span></label><label class="box"><span>R$</span><input id="p-${id}" data-f="p" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="0,00" aria-label="Preço"></label><output class="zero"></output></div>`;
+const rowF=(s,i)=>{const id=s+'-'+i[0];return `<li class="row" data-id="${id}"><label class="tick"><input type="checkbox" id="c-${id}" aria-label="Peguei: ${i[1]}"></label><label class="name" for="c-${id}"><b>${i[1]}</b><small>${i[2]}</small></label><button class="have" id="h-${id}">Já tenho</button>${nums(id,i[3])}</li>`};
+const rowX=(id,ph)=>`<li class="row" data-id="${id}"><label class="tick"><input type="checkbox" id="c-${id}" aria-label="Peguei este item"></label><div class="namebox"><input class="free" id="n-${id}" data-f="n" enterkeyhint="next" autocomplete="off" maxlength="80" placeholder="${ph}" aria-label="Nome do item"></div><button class="have" id="r-${id}" data-del aria-label="Remover linha">Remover</button>${nums(id,'un')}</li>`;
+$('lists').innerHTML=secs.map(r=>`<section class="sec" id="c-${r.id}"><div><h2>${r.nome}</h2>${r.itens?`<a href="#p-${r.id}">Ver preparo</a>`:''}<output id="sub-${r.id}"></output></div>${r.itens?`<ul>${r.itens.map(i=>rowF(r.id,i)).join('')}</ul>`:''}<ul id="ex-${r.id}"></ul><button class="btn add" data-add="${r.id}">Adicionar ${r.id==='bebidas'?'bebida':'item'}</button></section>`).join('');
+$('once').innerHTML=ONCE.map(o=>`<li>${o[0]}: <b>${o[1]}</b></li>`).join('');
+
+const drawX=()=>secs.forEach(r=>{const ul=$('ex-'+r.id),want=extras(r.id);
+  [...ul.children].forEach(li=>want.includes(li.dataset.id)||li.remove());
+  want.forEach(id=>{if(![...ul.children].some(li=>li.dataset.id===id))ul.insertAdjacentHTML('beforeend',rowX(id,r.ph||'Item'))})});
+const patch=()=>{drawX();let total=0,n=0,ok=0;const sub={};
+  document.querySelectorAll('#lists .row').forEach(li=>{const id=li.dataset.id,o=S[id]||{},free=$('n-'+id),s=li.closest('.sec').id.slice(2);
+    ['q','p','n'].forEach(f=>{const e=$(f+'-'+id);if(e&&e!==document.activeElement&&e.value!==(o[f]||''))e.value=o[f]||''});
+    $('c-'+id).checked=!!o.c;li.classList.toggle('done',!!o.c);li.classList.toggle('has',!!o.h);
+    const h=$('h-'+id);if(h){h.textContent=o.h?'Tenho em casa':'Já tenho';h.setAttribute('aria-pressed',!!o.h)}
+    const v=line(o),out=li.querySelector('output');out.textContent=fmt.format(v);out.classList.toggle('zero',!v);
+    total+=v;sub[s]=(sub[s]||0)+v;
+    if(!free||o.n||v){n++;if(o.c||o.h)ok++}});
+  secs.forEach(r=>$('sub-'+r.id).textContent=fmt.format(sub[r.id]||0));
+  $('total').textContent=fmt.format(total);
+  $('count').textContent=`${ok} de ${n} itens resolvidos`;
+  document.querySelector('#prog i').style.width=(n?ok/n*100:0)+'%'};
+
+const L=$('lists');
+L.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const id=e.target.closest('.row').dataset.id;
+  if(f!=='n'){const c=e.target.value.replace(/[^\d.,]/g,'');if(c!==e.target.value)e.target.value=c}
+  const ch={[f]:e.target.value},had=num(S[id]?.p,1);
+  if(f==='p'&&!had&&num(ch.p,1))ch.c=true;
+  if(id.startsWith('x-'))ch.s=S[id].s;
+  set(id,ch);patch()});
+L.addEventListener('change',e=>{if(e.target.type==='checkbox'){set(e.target.closest('.row').dataset.id,{c:e.target.checked});patch()}});
+L.addEventListener('focusin',e=>{if(e.target.dataset.f&&e.target.dataset.f!=='n')e.target.select()});
+L.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset.f)return;e.preventDefault();
+  const a=[...L.querySelectorAll('input[data-f]')].filter(i=>i.offsetParent);a[a.indexOf(e.target)+1]?.focus()});
+L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.add){const id='x-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);set(id,{s:b.dataset.add});patch();$('n-'+id).focus();return}
+  const id=b.closest('.row').dataset.id;
+  if('del' in b.dataset){const old=S[id];set(id,{d:true});patch();toast('Linha removida.',{[id]:old})}
+  else{set(id,{h:!S[id]?.h});patch()}});
+$('left').onclick=e=>{const on=L.classList.toggle('left');e.currentTarget.setAttribute('aria-pressed',on)};
+$('clear').onclick=()=>{const old={};document.querySelectorAll('#lists .row').forEach(li=>{const id=li.dataset.id;if(!S[id])return;old[id]=S[id];
+    S[id]=id.startsWith('x-')?{s:S[id].s,d:true,t:Date.now()}:{t:Date.now()};queue(id)});
+  store();document.activeElement?.blur();patch();toast('Lista limpa.',old)};
+$('copy').onclick=async e=>{const b=e.currentTarget,t=secs.map(r=>{const a=(r.itens||[]).filter(i=>!S[r.id+'-'+i[0]]?.h).map(i=>`- ${i[1]} (${i[2]})`)
+    .concat(extras(r.id).filter(k=>S[k]?.n).map(k=>'- '+S[k].n));return a.length?r.nome+'\n'+a.join('\n'):''}).filter(Boolean).join('\n\n');
+  try{await navigator.clipboard.writeText(t);b.textContent='Lista copiada'}catch{b.textContent='Não deu para copiar'}setTimeout(()=>b.textContent='Copiar lista',2200)};
+
+let back=null,tt;
+const toast=(m,old)=>{back=old;$('toast').firstElementChild.textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)};
+$('undo').onclick=()=>{for(const id in back){S[id]={...back[id],t:Date.now()};queue(id)}store();patch();$('toast').hidden=true};
+
+// ---------- Preparo ----------
+$('plan').innerHTML=PLAN.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('');
+$('recipes').innerHTML=R.map(r=>`<article id="p-${r.id}"><h2>${r.nome}</h2><div class="meta">${r.meta.map(m=>`<span>${m}</span>`).join('')}</div><div class="meta">${r.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>${r.aviso?`<p class="warn">${r.aviso}</p>`:''}
+<div class="cols"><div class="ing"><h3>Ingredientes</h3>${r.ing.map(g=>(g[0]?`<h4>${g[0]}</h4>`:'')+`<ul>${g[1].map(i=>`<li>${i}</li>`).join('')}</ul>`).join('')}</div>
+<div class="steps"><h3>Passo a passo</h3><ol>${r.passos.map((p,i)=>{const id=`passo-${r.id}-${i+1}`;return `<li data-id="${id}"><label class="tick"><input type="checkbox" id="${id}"></label><label class="t" for="${id}">${i+1}. ${p}</label></li>`}).join('')}</ol></div></div>
+<div class="tips"><h3>Dicas e cuidados</h3><ul>${r.dicas.map(d=>`<li>${d}</li>`).join('')}</ul></div></article>`).join('');
+const patchP=()=>document.querySelectorAll('.steps li').forEach(li=>{const c=!!S[li.dataset.id]?.c;li.classList.toggle('done',c);li.querySelector('input').checked=c});
+$('recipes').addEventListener('change',e=>{set(e.target.id,{c:e.target.checked});patchP()});
+
+// ---------- Navegação ----------
+const go=first=>{const h=location.hash.slice(1),prep=h==='preparo'||h.startsWith('p-');
+  $('view-c').hidden=prep;$('view-p').hidden=!prep;$('bar').hidden=prep;
+  [['tab-c',!prep],['tab-p',prep]].forEach(([i,on])=>on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current'));
+  $('chips').innerHTML=(prep?R:secs).map(r=>`<a href="#${prep?'p':'c'}-${r.id}">${r.nome.split(' ')[0]}</a>`).join('');
+  const t=/^[cp]-/.test(h)&&$(h);if(t)t.scrollIntoView();else if(!first)scrollTo(0,document.querySelector('header').offsetHeight)};
+addEventListener('hashchange',()=>go());
+
+// ---------- Sincronia com a conta ----------
+let col=null,ready=false,busy=false,wait;const dirty=new Set();
+function queue(id){dirty.add(id);clearTimeout(wait);wait=setTimeout(flush,800)}
+async function flush(){if(!col||!ready||busy)return;busy=true;
+  for(const id of [...dirty]){const o=S[id];dirty.delete(id);if(!o)continue;
+    try{await col.doc(id).set(JSON.parse(JSON.stringify(o)))}
+    catch(e){dirty.add(id);if(e?.code==='unavailable'||e?.code==='resource_exhausted'){wait=setTimeout(flush,15000)}else{col=null;status(false)}busy=false;return}}
+  busy=false;status(true);if(dirty.size)wait=setTimeout(flush,300)}
+const status=ok=>$('saved').textContent=ok?'O que você preenche fica salvo na sua conta e aparece em outros aparelhos.':'O que você preenche fica salvo neste aparelho.';
+const merge=r=>{let ch=false;for(const id in r)if(r[id]&&(!S[id]||(r[id].t||0)>(S[id].t||0))){S[id]={...r[id]};ch=true}if(ch){store();patch();patchP()}};
+async function connect(){try{if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const uid=db&&user&&await user.id();if(!uid)return;
+  col=db.collection('data/users/'+uid);
+  col.onSnapshot(s=>{const r={};s.docs.forEach(d=>r[d.id]=d.data());merge(r);
+    if(!ready&&!s.metadata.fromCache){ready=true;for(const id in S)if(!r[id]||(S[id].t||0)>(r[id].t||0))dirty.add(id);dirty.size?flush():status(true)}},
+    ()=>{col=null;status(false)})}catch{col=null}}
+addEventListener('online',()=>flush());
+
+// ---------- Travessa do topo ----------
+{let g='<circle cx="6" cy="10" r="190" fill="#e0a800"/><circle r="190" fill="#a80019"/><circle r="176" fill="#c4001d"/>';
+ const slice=(a)=>{const x=Math.cos(a)*122,y=Math.sin(a)*122;let s='';for(let i=0;i<10;i++){const b=i*Math.PI/5;s+=`<circle cx="${(Math.cos(b)*39).toFixed(1)}" cy="${(Math.sin(b)*39).toFixed(1)}" r="13" fill="#d98200"/>`}
+  let w='';for(let i=0;i<10;i++){const b=i*Math.PI/5+.3;w+=`<path d="M${(Math.cos(b)*17).toFixed(1)} ${(Math.sin(b)*17).toFixed(1)}L${(Math.cos(b)*38).toFixed(1)} ${(Math.sin(b)*38).toFixed(1)}" stroke="#f2a900" stroke-width="3" stroke-linecap="round"/>`}
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57).toFixed(0)})"><ellipse cx="5" cy="7" rx="51" ry="51" fill="#8a0014"/>${s}<circle r="43" fill="#ffc21f"/><circle r="40" fill="#ffdb57"/>${w}<circle r="12" fill="#fff0ad"/></g>`};
+ for(let i=0;i<9;i++)g+=slice(i*2*Math.PI/9);
+ let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ g+='<circle cx="3" cy="5" r="88" fill="#8a0014"/><circle r="86" fill="#d99a2b"/><circle cx="-6" cy="-8" r="74" fill="#eab64a"/>';
+ for(let i=0;i<120;i++){const a=rnd()*6.28,r=Math.sqrt(rnd())*78;g+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${(1.5+rnd()*2.5).toFixed(1)}" fill="${rnd()>.5?'#f8d27c':'#c4821c'}"/>`}
+ for(let i=0;i<30;i++){const a=rnd()*6.28,r=Math.sqrt(rnd())*70,z=9+rnd()*5,k=i%3;g+=`<g transform="translate(${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}) rotate(${(rnd()*90).toFixed(0)})">`+(k===0?`<rect width="${z}" height="${z}" rx="2" fill="#a3262a"/><rect y="${z*.35}" width="${z}" height="${z*.25}" fill="#f3b7a2"/>`:k===1?`<rect width="${z}" height="${z}" rx="3" fill="#ffd21a"/>`:`<path d="M0 0q7-9 14 0q-7 9-14 0z" fill="#3c8a2e"/>`)+'</g>'}
+ $('dish').innerHTML=g}
+
+patch();patchP();go(true);
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?.(d=>d?.S&&merge(d.S));
+connect();
+}
+</script>
+</body>
+</html>
